@@ -1,0 +1,39 @@
+ToneMatch 4 / direct surface normals / normals.onnx
+
+Reference
+Gwangbin Bae, Ignas Budvytis and Roberto Cipolla, "Estimating and Exploiting
+the Aleatoric Uncertainty in Surface Normal Estimation", ICCV 2021.
+https://github.com/baegwangbin/surface_normal_uncertainty
+The upstream project is distributed under the MIT license. See normal-MIT.txt.
+The model was trained on ScanNet, not specifically on automotive parts.
+The upstream authors recommend this checkpoint for out-of-domain images.
+
+Source checkpoint (ScanNet / batch-normalized variant)
+https://huggingface.co/lllyasviel/Annotators/blob/982e7edaec38759d914a963c48c4726685de7d96/scannet.pt
+Original 290,767,728 bytes
+SHA256 03dbf1600c51ee3d45c29f77b77bf1a3b7a24c3452dba62a4ae658f37330c209
+The mirror labels the collection "other". The repository's MIT notice does
+not by itself establish commercial terms for every trained checkpoint or
+the underlying data. Check applicable terms before commercial use or
+redistribution, including those for ScanNet https://www.scan-net.org/.
+No dataset, sample from that dataset, or original Python checkpoint included.
+
+Conversion for ToneMatch 4 (2026-12-23)
+The inference graph uses a fixed RGB input of 704 x 384, ImageNet normalization,
+EfficientNet-B5 AP encoder and dense multi-resolution refinement. The graph
+was converted to ONNX opset 17, folding batch normalization into convolutions
+where applicable and representing pointwise 1D projections as equivalent
+1x1 2D convolutions. Large filters are stored in binary16 and cast to FP32
+in the arithmetic graph. The four outputs per pixel are three components of
+a surface normal and one concentration parameter. Coordinates are converted
+in normals.py to positive X right, Y down, Z toward the viewer. The code
+resolves the angle of each crop relative to the whole-vehicle estimate using
+overlap weights and confidence-gated high-frequency residuals.
+
+The ONNX file is self-contained. No online model fetch is performed at runtime.
+145,132,699 bytes
+SHA256 7083bdb4eb860dec32e9c85185744784de5fbefea62e7000940307cdd8b22108
+
+The encoder was instantiated during conversion using geffnet 1.0.2,
+Copyright 2020 Ross Wightman, Apache 2.0 (see Apache-2.0.txt).
+https://github.com/rwightman/gen-efficientnet-pytorch

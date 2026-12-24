@@ -1,0 +1,19 @@
+RF-DETR Seg 2XL  |  parts.onnx
+Original implementation by Roboflow, Inc. and contributors
+https://github.com/roboflow/rf-detr
+Source weights by MrBr1ghts1d3 / AlbertRG99
+https://huggingface.co/MrBr1ghts1d3/VehiclePartsSegmentatorFTModels
+https://huggingface.co/MrBr1ghts1d3/VehiclePartsSegmentatorFTModels/blob/main/LICENSE.md
+Original checkpoint rfdetr-seg-2xl/rfdetr_seg_2xl_vehicleseg10k.pth
+SHA256 0132332b9f9853d61fa90efee6085b5ba169e50898df3ea4c350b709770240db
+
+Model weights are listed by the uploader as Apache-2.0. See Apache-2.0.txt.
+Modifications for ToneMatch 3 (2026-12-23)
+Converted the model to a fixed 768-square ONNX opset-18 graph with 13 foreground
+classes and the 32 highest-scoring candidates. The checkpoint and training set
+are not included. The model file has no external tensor files.
+SHA256 7d4c950d9f4dcbe567344c15b92e4bdb28beb7d7bccd2f2235486bc567cfad24
+
+The upstream author asks users to verify VehicleSeg10K dataset terms before
+using these weights commercially. Project https://github.com/Event-AHU/SAV
+Xiao Wang et al., Segment Any Vehicle, arXiv 2508.04260.
